@@ -22,6 +22,7 @@ a{color:inherit}img{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--gold);font:600 14px Inter,sans-serif;text-decoration:none;letter-spacing:.02em;cursor:pointer;background:none;color:inherit}
 .btn.fill{background:var(--gold);color:#2b1830}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.brief{font-size:14px;background:light-dark(#f6ece9,#2a1a2e);border-left:3px solid var(--gold);padding:10px 14px;margin:10px 0 14px}
 </style>
 </head>
 <body>
@@ -300,33 +301,33 @@ document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
 const cases=[
- {t:"Adaeze Textiles",s:"Proactive Customer Success for a B2B uniform manufacturer",big:"4,505",bs:"uniforms of projected shortage flagged across 15 simulated accounts, before any order arrived",
+ {t:"Adaeze Textiles",b:"A uniform manufacturer's best CSM spots supply risks by instinct. Turn that into a repeatable, data-driven Customer Success system that works across every school account.",s:"Proactive Customer Success for a B2B uniform manufacturer",big:"4,505",bs:"uniforms of projected shortage flagged across 15 simulated accounts, before any order arrived",
   p:"A school group's enrolment was rising while factory lead time grew from 3 to 5 weeks. How do you repeat what one good CSM did by instinct across hundreds of customers?",
   d:["Six-step framework: collect, monitor, forecast, score, intervene, measure","100-point health score: order readiness 30, payment 20, engagement 20, sentiment 15, value 15","HubSpot \"Customer Success Command Center\" prototype showing who needs attention now"],
   m:"My part: the HubSpot / CRM section, showing how the tool supports the strategy without being the strategy. Backup presenter for the framework and health score.",
   c:["Health scoring","Segmentation","HubSpot","Proactive outreach"]},
- {t:"Sunrise Digital MFB",s:"Customer onboarding, Voice of the Customer and journey improvement",big:"42,600",bs:"app sign-ups, with a steep drop-off at the final onboarding and account-funding steps",
+ {t:"Sunrise Digital MFB",b:"Thousands download the bank's app but few finish onboarding. Find which stages are failing and why, listen to the voice of the customer, and redesign the journey.",s:"Customer onboarding, Voice of the Customer and journey improvement",big:"42,600",bs:"app sign-ups, with a steep drop-off at the final onboarding and account-funding steps",
   p:"Thousands downloaded the app, but nobody followed up, and customers who needed help, especially older ones, quietly gave up.",
   d:["Mapped the journey: touchpoints, pain points and moments of truth","Voice of the Customer: customers asked for more human support","Cohort completion tracked as completing ÷ original × 100"],
   m:"What I bring: the same lesson as my loan portfolio. A follow-up call at the right moment keeps a customer from leaving without a word.",
   c:["Onboarding","Voice of Customer","Journey mapping","Activation"]},
- {t:"Alaafia Shield HMO × Okpara Foods",s:"Key account recovery after a crisis, with renewal at risk",big:"32 / 100",bs:"modelled health score, rated Critical. The ₦80.75m account had invited three competitors to tender",
+ {t:"Alaafia Shield HMO × Okpara Foods",b:"A key HMO account is at risk after hospital access failures. Diagnose what went wrong, design a 48-hour and 30-day recovery plan, and make a credible case for renewal.",s:"Key account recovery after a crisis, with renewal at risk",big:"32 / 100",bs:"modelled health score, rated Critical. The ₦80.75m account had invited three competitors to tender",
   p:"Complaints rose from 52 to 148, two of five hospitals suspended members, and a supervisor's wife in labour was turned away at night.",
   d:["48-hour rescue plan: stop the harm, own the failure, brief HR within hours","30-day recovery: restore hospital access, clear ₦3.2m in refunds, re-onboard day and night shifts","Weekly KPIs: zero emergency turn-aways, approvals under 30 minutes, hospitals paid within 30 days"],
   m:"My team (Member Access & Recovery) built the 48-hour and 30-day plans, the emergency escalation flow, and the privacy-safe refund and ID registers.",
   c:["Churn prevention","Escalation","Stakeholder comms","Service recovery"]},
- {t:"Harrow & Vale × Ashby Grand York",s:"Customer tier movement and account handover in B2B SaaS",big:"£9.6k → £525k",bs:"a small Digital-tier account inside a 50-hotel group: a potential (not secured) expansion opportunity",
+ {t:"Harrow & Vale × Ashby Grand York",b:"A small account shows signs of a much bigger customer behind it. Close the gaps in how accounts move between tiers, who owns them, how they are escalated and handed over.",s:"Customer tier movement and account handover in B2B SaaS",big:"£9.6k → £525k",bs:"a small Digital-tier account inside a 50-hotel group: a potential (not secured) expansion opportunity",
   p:"Users grew from 4 to 11, three email domains appeared, and the finance manager asked about managing multiple hotels. A chatbot closed the question, and a competitor was already piloting in five hotels.",
   d:["Gap analysis across tier movement, qualification, escalation, ownership and handover","Tier-movement workflow, RACI ownership matrix and SPICED tracker","Escalation and communication process for expansion enquiries"],
   m:"I owned the Customer Handover Checklist: a 5-tab tracker with 7 core checks. A handover isn't complete until the incoming CSM explicitly accepts ownership.",
   c:["Expansion signals","Handover","RACI","SPICED"]},
- {t:"KitchenFlow × Mama's Pot",s:"Product adoption and growth prioritisation for a 12-branch restaurant chain",big:"3 of 12",bs:"branches using the KitchenFlow order system; the other nine still ran on paper tickets",
+ {t:"KitchenFlow × Mama's Pot",b:"A restaurant chain uses KitchenFlow in only 3 of 12 branches. Decide which growth opportunity comes first, prove its business value, and plan the rollout.",s:"Product adoption and growth prioritisation for a 12-branch restaurant chain",big:"3 of 12",bs:"branches using the KitchenFlow order system; the other nine still ran on paper tickets",
   p:"Lagos branches reported faster orders and fewer mistakes, while customer reviews elsewhere mentioned long waits and wrong orders. Which growth opportunity should come first?",
   d:["RICE ranking: nine-branch rollout first, then the dashboard (live in one week, 90% confidence)","Phased plan: dashboard baseline, rollout in waves, loyalty pilot in Lagos","Measured by order times, errors, repeat visits and spend, with no invented improvements"],
   m:"Team 3: RICE analysis and business value. Our group also built a live demo app, a listening call with the branch manager, and the account in HubSpot.",
   c:["Adoption","RICE","Business value","Pilot design"],
   l:[["Final deck","https://kitchenflow.live/deck"],["Live app","https://kitchenflow.live"],["Abuja pilot readiness gate","https://app.notion.com/p/Abuja-Pilot-Branch-Readiness-Gate-433f3a4df11f81308a2ed17661a0e66a"]]}];
-document.getElementById('cases').innerHTML=cases.map(x=>`<article class="case"><div><h3>${x.t}</h3><p class="sub">${x.s}</p><p>${x.p}</p><ul>${x.d.map(i=>`<li>${i}</li>`).join('')}</ul><p class="mine">${x.m}</p><div class="chips">${x.c.map(i=>`<span>${i}</span>`).join('')}</div>${x.l?`<div class="links2">${x.l.map(([a,h])=>`<a href="${h}">${a} ↗</a>`).join('')}</div>`:''}</div><div class="big">${x.big}<small>${x.bs} · simulated case data</small></div></article>`).join('');
+document.getElementById('cases').innerHTML=cases.map(x=>`<article class="case"><div><h3>${x.t}</h3><p class="sub">${x.s}</p>${x.b?`<p class="brief"><b>The brief:</b> ${x.b}</p>`:''}<p>${x.p}</p><ul>${x.d.map(i=>`<li>${i}</li>`).join('')}</ul><p class="mine">${x.m}</p><div class="chips">${x.c.map(i=>`<span>${i}</span>`).join('')}</div>${x.l?`<div class="links2">${x.l.map(([a,h])=>`<a href="${h}">${a} ↗</a>`).join('')}</div>`:''}</div><div class="big">${x.big}<small>${x.bs} · simulated case data</small></div></article>`).join('');
 
 const stages=[
  ["Onboarding","Help new customers finish setup, see early value and know exactly who to call when they're stuck.","Sunrise Digital MFB: onboarding and journey redesign"],
