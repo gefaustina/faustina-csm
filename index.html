@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faustina Okafor portfolio</title>
-<meta name="claude:search" content="A one-page personal portfolio for a customer success professional. Visitors read her story, browse case-study slides and project cards, explore a customer-journey section, see her experience timeline, endorsements and credentials, and find contact links. It looks like an elegant navy and gold resume website with serif headings.">
+<meta name="claude:search" content="A one-page personal portfolio for a customer success professional. Visitors read her story, browse case-study slides and project cards, explore a customer-journey section, see her experience timeline, endorsements and credentials, and find contact links. It looks like an elegant plum and coral resume website with serif headings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -219,6 +219,8 @@ nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#f7eef3;display
     <h2>Training &amp; <em>education.</em></h2>
     <div class="creds">
       <div><b>Customer Success &amp; Technical Account Management</b><span>Digital Witch · Cohort 2 project work · 2026</span></div>
+      <div><b>Postgraduate study in Education</b><span>Completed December 2026</span></div>
+      <div><b>Google for Education certification</b><span>Google</span></div>
       <div><b>BSc Industrial Physics</b><span>Ebonyi State University · 2008</span></div>
       <div><b>AI Career Essentials</b><span>ALX · 2024</span></div>
       <div><b>Virtual Assistance</b><span>ALX · 2022</span></div>
@@ -325,8 +327,10 @@ const jobs=[
  ["2026","Customer Success & TAM project work","Digital Witch · team case studies",["Built onboarding, escalation, recovery and handover plans with owners, timelines and evidence","Applied CSAT, NPS, churn, NRR/GRR, QBRs and customer health indicators"]],
  ["2024","Customer support & outbound call agent","Pinky Luxury (US credit repair) · Upwork, remote",["Called 100–200 mostly US customers a day about improving their credit","Handled objections calmly and booked clear next steps"]],
  ["2024","Lead generation & social media manager","Northstar Surgery (US clinic) · remote contract",["Built B2B lead lists for the clinic's sales team","Managed LinkedIn, X, Instagram and Facebook for the practice and its surgeons"]],
- ["2022 – now","Virtual assistant & social media manager","Crown of Rejoicing Ministries",["Publish content daily and keep the online community engaged","Coordinate Zoom meetings, agendas and follow-up actions"]],
- ["2018 – now","Administrative assistant","Universal Basic Education Board, Abuja",["Designed an appointment scheduling system, improving office efficiency by 30%","Supported directors with correspondence, meetings and records"]],
+ ["2024 – now","Virtual assistant & social media manager","Crown of Rejoicing Ministries (US-based) · remote",["Manage the ministry's social media: post consistently, reply to comments and messages, and grow the accounts","Coordinate Zoom meetings, agendas and follow-up actions"]],
+ ["2024 – now","Online tutor (remote)","Private students · remote",["Tutor children in maths and basic science over Zoom and Google Meet","Break new ideas down simply and patiently, one step at a time"]],
+ ["2022 – now","Volunteer, community support","JDPC · IDP camps, Abuja",["Support displaced families in IDP camps, including emotional support and listening","Help connect people with the practical help they need"]],
+ ["2018 – 2025","Administrative assistant","Universal Basic Education Board, Abuja",["Designed an appointment scheduling system, improving office efficiency by 30%","Supported directors with correspondence, meetings and records"]],
  ["2016 – 2018","Customer service agent / credit officer","Prrwei Microfinance Bank, Niger State",["Resolved 50+ customer cases a day","Helped lift customer satisfaction by 12% in three months"]],
  ["2011 – 2016","Senior loan officer","SEAP (Self Reliance Economic Advancement Programme) MFI",["Grew the branch client base and loan portfolio by 25%","Cut loan defaults by 20% through early, consistent follow-up","Staff of the Year 2015, out of 25 loan officers"]]];
 document.getElementById('tl').innerHTML=jobs.map(([w,r,o,b])=>`<article><div class="when">${w}</div><h3>${r}</h3><div class="org">${o}</div><ul>${b.map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
