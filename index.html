@@ -107,9 +107,9 @@ nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#f7eef3;display
 <style>
 .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:32px}
 .strip figure{flex:0 0 min(78%,560px);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line)}
-.strip img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
 .strip figcaption{font-size:13px;padding:10px 14px;color:var(--soft)}
-.arrows{display:flex;gap:10px;justify-content:flex-end}
+.arrows{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin-right:auto}.arrows .ftabs button{width:auto;height:auto;font-size:13px;flex:none;white-space:nowrap;min-height:38px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}.ftabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b1830}
 .arrows button{width:46px;height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 .cases{display:grid;gap:0;margin-top:56px;border-top:1px solid var(--line)}
 .case{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding:40px 0;border-bottom:1px solid var(--line)}
@@ -129,7 +129,7 @@ nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#f7eef3;display
     <p class="kick">Case studies</p>
     <h2>Five customer problems. How <em>I'd solve them.</em></h2>
     <p class="soft" style="max-width:44em;margin-top:16px">Team training projects with Accountability Group 4 (Digital Witch CSM/TAM Cohort 2). All company figures are simulated case data, not real client results. Below, slides and screenshots from our project work.</p>
-    <div class="arrows"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div>
+    <div class="arrows"><div class="ftabs" id="ftabs" role="group" aria-label="Filter slides by case study"></div><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div>
     <div class="strip" id="strip" tabindex="0" aria-label="Project slides"></div>
     <div class="cases" id="cases"></div>
   </div>
@@ -266,10 +266,19 @@ const slides=[
  ["ad-11","Adaeze: 4,505 uniforms of projected shortage flagged early (simulated)"],
  ["ad-12","Adaeze: what the CSM sees before calling the customer"],
  ["ad-14","Adaeze: measuring outcomes, not activity"],
- ["ok-2","Okpara Foods: first 48 hours, stop the harm"],
- ["ok-3","Okpara Foods: 30-day recovery roadmap"],
- ["ok-4","Okpara Foods: hospital reinstatement and urgent approvals"],
- ["ok-5","Okpara Foods: refunds, records and member re-onboarding"],
+ ["sr-1","Sunrise Digital MFB: onboarding, voice of the customer and journey, as one customer experience"],
+ ["sr-2","Sunrise: which onboarding stage is failing? 52.99% drop-off between terms and first deposit"],
+ ["sr-3","Sunrise: four customer stories behind the onboarding numbers"],
+ ["al-1","Alaafia Shield × Okpara Foods: the account crisis, four months to prevent churn"],
+ ["al-2","Okpara Foods: customer health score model, 32/100 and critical (illustrative)"],
+ ["ok-hub","Okpara Foods: the health score card and ticket activity in HubSpot (simulated)"],
+ ["al-3","Okpara Foods: the first 48 hours, emergency member rescue response"],
+ ["al-4","Okpara Foods: our 30-day service course of action"],
+ ["al-5","Okpara Foods: binding service level agreements, before and after"],
+ ["hv-1","Harrow & Vale: Ashby Grand York, £9,600 today, £525,000 potential (not secured)"],
+ ["hv-2","Harrow & Vale: the HPA scoring model for high-potential accounts"],
+ ["hv-3","Harrow & Vale: from account signals to an account review"],
+ ["hv-4","Harrow & Vale: the mandatory handover checklist (my part of the project)"],
  ["kf-built","KitchenFlow: the live web app our team built for Mama's Pot (kitchenflow.live)"],
  ["kf-roadmap","KitchenFlow: measure, prove, then scale, the six-phase rollout roadmap"],
  ["kf-hub-account","KitchenFlow: the Mama's Pot Abuja pilot account in HubSpot, with health score"],
@@ -278,7 +287,11 @@ const slides=[
  ["kf-gate","KitchenFlow: Abuja pilot readiness gate in Notion, signed off before go-live"],
  ["kf-cards","KitchenFlow: quick-reference cards for every station"]];
 const strip=document.getElementById('strip');
-strip.innerHTML=slides.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const groups=[["All",""],["Adaeze","ad-"],["Sunrise","sr-"],["Okpara Foods","al-|ok-"],["Harrow & Vale","hv-"],["KitchenFlow","kf-"]];
+const draw=g=>{const re=g?new RegExp('^('+g+')'):null;strip.innerHTML=slides.filter(([f])=>!re||re.test(f)).map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');strip.scrollLeft=0};
+const ft=document.getElementById('ftabs');ft.innerHTML=groups.map(([n,g],i)=>`<button type="button" data-g="${g}" aria-pressed="${i===0}">${n}</button>`).join('');
+ft.onclick=e=>{const b=e.target.closest('button');if(!b)return;ft.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.g)};
+draw('');
 const go=d=>{const w=strip.firstElementChild.getBoundingClientRect().width+18;strip.scrollBy({left:d*w,behavior:'smooth'})};
 document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
